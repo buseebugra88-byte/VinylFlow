@@ -18,7 +18,7 @@
   var fbKeys = Object.keys(exact).filter(function (k) { return k.indexOf(' ') > 0 && k.length >= 8; })
     .sort(function (a, b) { return b.length - a.length; });
   var FB = null;
-  try { if (fbKeys.length) FB = new RegExp('(?<![\\p{L}\\p{N}])(?:' + fbKeys.map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu'); } catch (e) {}
+  try { if (CFG.partial && fbKeys.length) FB = new RegExp('(?<![\\p{L}\\p{N}])(?:' + fbKeys.map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu'); } catch (e) {}
   var LOW = null;
   var LETTER = /[A-Za-zÇĞİÖŞÜçğıöşüâîû]/;
   function t(s) {
